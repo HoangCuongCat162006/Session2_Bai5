@@ -1,0 +1,96 @@
+PHẦN 1 - PHÂN TÍCH LOGIC
+
+1. Thiết kế API cho 3 điều ước
+
+Có thể thiết kế 3 endpoint như sau:
+
+- POST /api/genie/wish/item
+  => tạo item mới
+
+- PUT /api/genie/wish/status/{id}
+  => thay đổi trạng thái item
+
+- GET /api/genie/wish/random
+  => nhận một thông tin ngẫu nhiên
+
+Ngoài ra:
+
+- GET /api/genie/history
+  => xem lịch sử điều ước
+
+
+
+2. HTTP METHOD PHÙ HỢP
+
+
+POST:
+- dùng để tạo dữ liệu mới
+
+PUT:
+- dùng để cập nhật dữ liệu
+
+GET:
+- dùng để lấy dữ liệu
+
+
+
+3. HTTP STATUS CODE
+
+
+200 OK:
+- xử lý thành công
+
+201 Created:
+- tạo dữ liệu thành công
+
+400 Bad Request:
+- dữ liệu gửi lên không hợp lệ
+
+403 Forbidden:
+- thần đèn hết lượt ước
+- hoặc điều ước bị cấm
+
+404 Not Found:
+- không tìm thấy dữ liệu
+
+
+
+4. GIỚI HẠN 3 ĐIỀU ƯỚC
+
+
+Có thể dùng:
+
+static int remainingWish = 3;
+
+Mỗi lần gọi API thành công:
+- giảm remainingWish xuống 1
+
+Nếu remainingWish = 0:
+- trả về 403 Forbidden
+
+
+
+5. LỊCH SỬ ĐIỀU ƯỚC
+
+Có thể dùng List<String> để lưu lịch sử.
+
+Ví dụ:
+- "Tạo item thành công"
+- "Đổi trạng thái item"
+- "Điều ước bị từ chối"
+
+API GET /history sẽ trả về danh sách này.
+
+
+6. XỬ LÝ LỖI TẬP TRUNG
+
+Dùng:
+
+@ControllerAdvice
+
+để xử lý exception toàn cục.
+
+Lợi ích:
+- code gọn hơn
+- response lỗi thống nhất
+- dễ bảo trì
